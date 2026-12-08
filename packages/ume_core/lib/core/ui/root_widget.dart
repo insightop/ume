@@ -30,10 +30,16 @@ class UMEWidget extends StatefulWidget {
     this.enable = true,
     this.supportedLocales,
     this.localizationsDelegates = defaultLocalizationsDelegates,
+    this.onLongPress,
   }) : super(key: key);
 
   final Widget child;
   final bool enable;
+
+  /// Called when the floating dot is long-pressed.
+  ///
+  /// If null (the default), the floating dot keeps its original behavior.
+  final VoidCallback? onLongPress;
   final Iterable<Locale>? supportedLocales;
   final Iterable<LocalizationsDelegate> localizationsDelegates;
 
@@ -399,6 +405,9 @@ class _ContentPageState extends State<_ContentPage> {
                 onHorizontalDragEnd: dragEnd,
                 onHorizontalDragUpdate: dragEvent,
                 onVerticalDragUpdate: dragEvent,
+                // Only install a long-press recognizer when the host asked for
+                // one, so the default gesture behavior stays unchanged.
+                onLongPress: _umeWidgetState?.widget.onLongPress,
                 child: Container(
                   decoration: const BoxDecoration(
                       shape: BoxShape.circle,
