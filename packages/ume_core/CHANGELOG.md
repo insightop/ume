@@ -2,6 +2,10 @@
 
 [简体中文](./CHANGELOG_cn.md)
 
+## [Unreleased]
+
+- Add optional `UMEWidget.onLongPress` callback, invoked when the floating dot is long-pressed. When omitted, behavior is unchanged.
+
 ## [2.0.3]
 
 * 仓库迁移至 https://github.com/insightop/ume
